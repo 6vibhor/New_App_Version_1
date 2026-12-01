@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: nalanda-oxford-studio
+Version: 2.0.0
+Summary: Nalanda-Oxford Active Thinking Studio — Hardened Local Backend & Control Plane
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: pydantic>=2.8.0
+Requires-Dist: pydantic-settings>=2.4.0
+Requires-Dist: httpx[http2]>=0.27.0
+Requires-Dist: lancedb>=0.15.0
+Requires-Dist: pyarrow>=17.0.0
+Requires-Dist: numpy>=1.26.0
+Requires-Dist: sympy>=1.13.0
+Requires-Dist: pymupdf>=1.24.0
+Requires-Dist: trafilatura>=1.12.0
+Requires-Dist: lxml<6.1.0,>=5.2.0
+Requires-Dist: openpyxl>=3.1.5
+Requires-Dist: Pillow>=10.4.0
+Requires-Dist: PyYAML>=6.0.2
+Requires-Dist: psutil>=5.9.0
+Requires-Dist: pytest>=8.3.0
+Requires-Dist: pytest-asyncio>=0.24.0

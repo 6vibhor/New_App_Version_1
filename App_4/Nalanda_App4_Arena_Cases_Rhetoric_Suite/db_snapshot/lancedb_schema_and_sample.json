@@ -1,0 +1,220 @@
+{
+  "tables": {
+    "live_research_chunks": {
+      "row_count": 20,
+      "schema": [
+        {
+          "name": "chunk_id",
+          "type": "string"
+        },
+        {
+          "name": "parent_id",
+          "type": "string"
+        },
+        {
+          "name": "doc_id",
+          "type": "string"
+        },
+        {
+          "name": "source_type",
+          "type": "string"
+        },
+        {
+          "name": "topic_slug",
+          "type": "string"
+        },
+        {
+          "name": "published_date",
+          "type": "string"
+        },
+        {
+          "name": "source_url",
+          "type": "string"
+        },
+        {
+          "name": "publisher",
+          "type": "string"
+        },
+        {
+          "name": "angle",
+          "type": "string"
+        },
+        {
+          "name": "credibility_score",
+          "type": "int32"
+        },
+        {
+          "name": "expires_at",
+          "type": "string"
+        },
+        {
+          "name": "domains",
+          "type": "list<item: string>"
+        },
+        {
+          "name": "text_bm25",
+          "type": "string"
+        },
+        {
+          "name": "markdown_text",
+          "type": "string"
+        },
+        {
+          "name": "vector",
+          "type": "fixed_size_list<item: float>[1024]"
+        }
+      ],
+      "sample_rows": [
+        {
+          "chunk_id": "3e366c8e3d174426124990b5",
+          "parent_id": "linked_vs_convergent_premise_support_structures:6fd1999616a309d6",
+          "doc_id": "6fd1999616a309d6",
+          "source_type": "live_research",
+          "topic_slug": "linked_vs_convergent_premise_support_structures",
+          "published_date": "2026-11-29",
+          "source_url": "https://informallogic.ca/index.php/informal_logic/en/article/download/7133/5419",
+          "publisher": "informallogic.ca",
+          "angle": "tavily",
+          "credibility_score": 75,
+          "expires_at": "2026-12-06T22:09:04Z",
+          "domains": [
+            "Economics"
+          ],
+          "text_bm25": "[Identifying Linked and Convergent Argument Structures: A Problem Unsolved] © Shiyang Yu and Frank Zenker. Informal Logic, Vol. 42, No. 2 (2022), pp. 363–387. \nIdentifying Linked and Convergent Argument \nStructures: A Problem Unsolved\nSHIYANG YU \nCollege of Philosophy \nNankai University \nTianjin \nP.R. China \n \nFRANK ZENKER \nFaculty of Administration and \nSocial Sciences, ICFO Warsaw \nUniversity of Technology \n00-661 Warsaw, Poland \nfrank.zenker@pw.edu.pl  \nAbstract: To analyze the argument \nstructure, the linked vs convergent \ndistinction is crucial. In applying this \ndistinction, argumentatio... [truncated]",
+          "markdown_text": "<UNTRUSTED_WEB_SOURCE_433c1ac90337 url=\"https://informallogic.ca/index.php/informal_logic/en/article/download/7133/5419\">\n© Shiyang Yu and Frank Zenker. Informal Logic, Vol. 42, No. 2 (2022), pp. 363–387. \nIdentifying Linked and Convergent Argument \nStructures: A Problem Unsolved\nSHIYANG YU \nCollege of Philosophy \nNankai University \nTianjin \nP.R. China \n \nFRANK ZENKER \nFaculty of Administration and \nSocial Sciences, ICFO Warsaw \nUniversity of Technology \n00-661 Warsaw, Poland \nfrank.zenker@pw.edu.pl  \nAbstract: To analyze the argument \nstructure, the linked vs convergent \ndistinction is crucia... [truncated]",
+          "vector": "<float32[1024] omitted>"
+        },
+        {
+          "chunk_id": "a9c892e7eac09b12c2ff8258",
+          "parent_id": "linked_vs_convergent_premise_support_structures:02a685a590351ccc",
+          "doc_id": "02a685a590351ccc",
+          "source_type": "live_research",
+          "topic_slug": "linked_vs_convergent_premise_support_structures",
+          "published_date": "2026-11-29",
+          "source_url": "https://ailact.wordpress.com/wp-content/uploads/2021/12/yu-zenker-identifying-linked-and-convergent-argument-structures-a-problem-unsolved.pdf",
+          "publisher": "ailact.wordpress.com",
+          "angle": "tavily",
+          "credibility_score": 75,
+          "expires_at": "2026-12-06T22:09:04Z",
+          "domains": [
+            "Economics"
+          ],
+          "text_bm25": "[Identifying linked and convergent argument structures: a problem unsolved]  \n \n1\nIdentifying linked and convergent argument structures: a problem unsolved \nShiyang Yu & Frank Zenker \n \nAbstract: To analyze the structure of a natural language argument, the linked vs \nconvergent structure distinction rightly counts as crucial, whereas the (related) serial \nstructure is less important. In applying this distinction to arguments-as-products, \nargumentation scholars test for variations of argument strength under premises revision, \nby assessing whether an argument’s premises are individually or col... [truncated]",
+          "markdown_text": "<UNTRUSTED_WEB_SOURCE_62554442dab8 url=\"https://ailact.wordpress.com/wp-content/uploads/2021/12/yu-zenker-identifying-linked-and-convergent-argument-structures-a-problem-unsolved.pdf\">\n \n \n1\nIdentifying linked and convergent argument structures: a problem unsolved \nShiyang Yu & Frank Zenker \n \nAbstract: To analyze the structure of a natural language argument, the linked vs \nconvergent structure distinction rightly counts as crucial, whereas the (related) serial \nstructure is less important. In applying this distinction to arguments-as-products, \nargumentation scholars test for variations of ar... [truncated]",
+          "vector": "<float32[1024] omitted>"
+        }
+      ]
+    },
+    "retrieval_units": {
+      "row_count": 124032,
+      "schema": [
+        {
+          "name": "unit_id",
+          "type": "string"
+        },
+        {
+          "name": "book_id",
+          "type": "string"
+        },
+        {
+          "name": "parent_id",
+          "type": "string"
+        },
+        {
+          "name": "chunk_kind",
+          "type": "string"
+        },
+        {
+          "name": "source_type",
+          "type": "string"
+        },
+        {
+          "name": "domains",
+          "type": "list<item: string>"
+        },
+        {
+          "name": "author",
+          "type": "string"
+        },
+        {
+          "name": "page_start",
+          "type": "int32"
+        },
+        {
+          "name": "page_end",
+          "type": "int32"
+        },
+        {
+          "name": "breadcrumb",
+          "type": "string"
+        },
+        {
+          "name": "has_visuals",
+          "type": "bool"
+        },
+        {
+          "name": "text_bm25",
+          "type": "string"
+        },
+        {
+          "name": "text_raw",
+          "type": "string"
+        },
+        {
+          "name": "vector",
+          "type": "fixed_size_list<item: halffloat>[1024]"
+        },
+        {
+          "name": "page_image_blob",
+          "type": "large_binary"
+        },
+        {
+          "name": "content_sha256",
+          "type": "string"
+        }
+      ],
+      "sample_rows": [
+        {
+          "unit_id": "web_res_dl_03_behavioraleconomics_com_an_introduction_:c:49",
+          "book_id": "web_res_dl_03_behavioraleconomics_com_an_introduction_",
+          "parent_id": "web_res_dl_03_behavioraleconomics_com_an_introduction_:p:3",
+          "chunk_kind": "text_child",
+          "source_type": "web_portal",
+          "domains": [
+            "Psychology & Human Behavior"
+          ],
+          "author": "Verified Deep-Link Primary Source",
+          "page_start": 6,
+          "page_end": 6,
+          "breadcrumb": "BehavioralEconomics.com: An Introduction to Behavioral Economics & Mini-Encyclopedia > books",
+          "has_visuals": false,
+          "text_bm25": "[Book: BehavioralEconomics.com: An Introduction to Behavioral Economics & Mini-Encyclopedia | Author: Verified Deep-Link Primary Source | BehavioralEconomics.com: An Introduction to Behavioral Economics & Mini-Encyclopedia > books | pp. 6-6]\nmedia to politics and even personal relationships. Policing social media alone cannot solve the complex problem shaped by partisan politics and subjective interpretations of truth. In Misbelief social scientist Dan Ariely explores the behavior of 'misbelief' that leads people to distrust accepted truths and embrace conspiracy... ### Think Bigger: How to In... [truncated]",
+          "text_raw": "media to politics and even personal relationships. Policing social media alone cannot solve the complex problem shaped by partisan politics and subjective interpretations of truth. In Misbelief social scientist Dan Ariely explores the behavior of 'misbelief' that leads people to distrust accepted truths and embrace conspiracy... ### Think Bigger: How to Innovate – Sheena Iyengar (2023) From the publisher: In Think Bigger, Sheena Iyengar―an acclaimed author and expert in the science of choice―answers a timeless question with enormous implications for problems of all kinds across the world: “How... [truncated]",
+          "vector": "<float32[1024] omitted>",
+          "page_image_blob": "<bytes[0] omitted>",
+          "content_sha256": "e38ccf5bd6c2e04654761979285b82cb958ebeb07d6ff7740dadfcf2c48f3ac3"
+        },
+        {
+          "unit_id": "web_res_dl_03_behavioraleconomics_com_an_introduction_:c:50",
+          "book_id": "web_res_dl_03_behavioraleconomics_com_an_introduction_",
+          "parent_id": "web_res_dl_03_behavioraleconomics_com_an_introduction_:p:3",
+          "chunk_kind": "text_child",
+          "source_type": "web_portal",
+          "domains": [
+            "Psychology & Human Behavior"
+          ],
+          "author": "Verified Deep-Link Primary Source",
+          "page_start": 6,
+          "page_end": 6,
+          "breadcrumb": "BehavioralEconomics.com: An Introduction to Behavioral Economics & Mini-Encyclopedia > books",
+          "has_visuals": false,
+          "text_bm25": "[Book: BehavioralEconomics.com: An Introduction to Behavioral Economics & Mini-Encyclopedia | Author: Verified Deep-Link Primary Source | BehavioralEconomics.com: An Introduction to Behavioral Economics & Mini-Encyclopedia > books | pp. 6-6]\nwill, grit and naked ambition. The belief that self-interest makes the world go round has served us well: it has helped make our society more affluent. But does that premise still hold? In Beyond Self-Interest, Krzysztof Pelc argues that those who prosper... ### Evolutionary Ideas: Unlocking Ancient Innovation to Solve Tomorrow’s Challenges – Sam Tatam (20... [truncated]",
+          "text_raw": "will, grit and naked ambition. The belief that self-interest makes the world go round has served us well: it has helped make our society more affluent. But does that premise still hold? In Beyond Self-Interest, Krzysztof Pelc argues that those who prosper... ### Evolutionary Ideas: Unlocking Ancient Innovation to Solve Tomorrow’s Challenges – Sam Tatam (2022) From the publisher: When faced with new challenges, it’s easy to feel our solutions need to be equally unprecedented. We think we need a revolution. But what if this is a big mistake? In Evolutionary Ideas, Sam Tatam shows how behavioural... [truncated]",
+          "vector": "<float32[1024] omitted>",
+          "page_image_blob": "<bytes[0] omitted>",
+          "content_sha256": "c41323e90f763f3d294fb17c08d37f555543c9f98b3326b0961f3c9f29d1a4f1"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4052 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "Nalanda-Oxford Active Thinking Studio",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/auth/bootstrap": {
+      "get": {
+        "summary": "Auth Bootstrap",
+        "operationId": "auth_bootstrap_auth_bootstrap_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Token",
+              "type": "string",
+              "default": ""
+            },
+            "name": "token",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Redirect",
+              "type": "integer",
+              "default": 1
+            },
+            "name": "redirect",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Studio Index",
+        "operationId": "studio_index__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Api Health",
+        "operationId": "api_health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/shutdown": {
+      "post": {
+        "summary": "Api Shutdown",
+        "operationId": "api_shutdown_api_system_shutdown_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/curriculum/next": {
+      "get": {
+        "summary": "Api Curriculum Next",
+        "operationId": "api_curriculum_next_api_curriculum_next_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Kind",
+              "type": "string",
+              "default": "all"
+            },
+            "name": "kind",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Domain",
+              "type": "string",
+              "default": ""
+            },
+            "name": "domain",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "default": 20
+            },
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/curriculum/sequence": {
+      "get": {
+        "summary": "Api Curriculum Sequence",
+        "description": "Return full linear curriculum sequence (completed, active, unread) in Excel seq_order.",
+        "operationId": "api_curriculum_sequence_api_curriculum_sequence_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "default": 1200
+            },
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/curriculum/seed-class10": {
+      "post": {
+        "summary": "Api Seed Class10 Curriculum",
+        "description": "Explicitly seed or refresh the 14 NCERT CBSE Class 10 Mathematics prerequisite chapters.",
+        "operationId": "api_seed_class10_curriculum_api_curriculum_seed_class10_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conundrum/random": {
+      "post": {
+        "summary": "Api Random Conundrum",
+        "description": "Generate a fresh broad/everyday framework-building conundrum via Lightning 30B (with curated fallback).",
+        "operationId": "api_random_conundrum_api_conundrum_random_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics/overview": {
+      "get": {
+        "summary": "Api Analytics Overview",
+        "description": "Return unified progress and completion analytics across all tracks (Tracks 1A, 1B, 2, 3, 4, and 5).",
+        "operationId": "api_analytics_overview_api_analytics_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics/attempts": {
+      "get": {
+        "summary": "Api Analytics Attempts",
+        "operationId": "api_analytics_attempts_api_analytics_attempts_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Unit Id",
+              "type": "string"
+            },
+            "name": "unit_id",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Track",
+              "type": "string"
+            },
+            "name": "track",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Question Id",
+              "type": "string"
+            },
+            "name": "question_id",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Error Category",
+              "type": "string"
+            },
+            "name": "error_category",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "default": 100
+            },
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics/mastery": {
+      "get": {
+        "summary": "Api Analytics Mastery",
+        "operationId": "api_analytics_mastery_api_analytics_mastery_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Unit Id",
+              "type": "string"
+            },
+            "name": "unit_id",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Half Life Days",
+              "type": "number",
+              "default": 21.0
+            },
+            "name": "half_life_days",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics/weak-spots": {
+      "get": {
+        "summary": "Api Analytics Weak Spots",
+        "operationId": "api_analytics_weak_spots_api_analytics_weak_spots_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "default": 10
+            },
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Min Attempts",
+              "type": "integer",
+              "default": 1
+            },
+            "name": "min_attempts",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Max Mastery",
+              "type": "number",
+              "default": 85.0
+            },
+            "name": "max_mastery",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics/errors": {
+      "get": {
+        "summary": "Api Analytics Errors",
+        "operationId": "api_analytics_errors_api_analytics_errors_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Track",
+              "type": "string"
+            },
+            "name": "track",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Unit Id",
+              "type": "string"
+            },
+            "name": "unit_id",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "default": 20
+            },
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions": {
+      "get": {
+        "summary": "Api List Sessions",
+        "operationId": "api_list_sessions_api_sessions_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "default": 20
+            },
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/{session_id}": {
+      "get": {
+        "summary": "Api Get Session",
+        "operationId": "api_get_session_api_session__session_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/{session_id}/turn": {
+      "post": {
+        "summary": "Api Post Turn",
+        "operationId": "api_post_turn_api_session__session_id__turn_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/active": {
+      "get": {
+        "summary": "Api Get Active Runs",
+        "description": "Return currently running or queued background jobs so the global progress drawer persists across tabs.",
+        "operationId": "api_get_active_runs_api_runs_active_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{job_id}/cancel": {
+      "post": {
+        "summary": "Api Cancel Run",
+        "description": "Abort an in-progress background generation job midway on user request.",
+        "operationId": "api_cancel_run_api_runs__job_id__cancel_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            },
+            "name": "job_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs": {
+      "post": {
+        "summary": "Api Create Run",
+        "operationId": "api_create_run_api_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{job_id}": {
+      "get": {
+        "summary": "Api Get Run",
+        "operationId": "api_get_run_api_runs__job_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            },
+            "name": "job_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{job_id}/events": {
+      "get": {
+        "summary": "Api Run Events",
+        "operationId": "api_run_events_api_runs__job_id__events_get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            },
+            "name": "job_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/{session_id}/math-submit": {
+      "post": {
+        "summary": "Api Math Submit",
+        "operationId": "api_math_submit_api_session__session_id__math_submit_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathSubmitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/{session_id}/math-generate-more": {
+      "post": {
+        "summary": "Api Math Generate More",
+        "description": "Generate additional non-repeating, SymPy-verified math questions for this section on demand.",
+        "operationId": "api_math_generate_more_api_session__session_id__math_generate_more_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathGenerateMoreRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/{session_id}/math-hint": {
+      "post": {
+        "summary": "Api Math Hint",
+        "operationId": "api_math_hint_api_session__session_id__math_hint_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathHintRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/{session_id}/transcribe-notes": {
+      "post": {
+        "summary": "Api Transcribe Notes",
+        "operationId": "api_transcribe_notes_api_session__session_id__transcribe_notes_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscribeNotesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ocr/transcribe": {
+      "post": {
+        "summary": "Api Ocr Transcribe",
+        "operationId": "api_ocr_transcribe_api_ocr_transcribe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MultiPageTranscribeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles": {
+      "get": {
+        "summary": "Api List Puzzles",
+        "operationId": "api_list_puzzles_api_puzzles_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "title": "Source Collection",
+              "type": "string"
+            },
+            "name": "source_collection",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Status",
+              "type": "string"
+            },
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Q",
+              "type": "string"
+            },
+            "name": "q",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "title": "Limit",
+              "type": "integer",
+              "default": 50
+            },
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles/match": {
+      "get": {
+        "summary": "Api Match Puzzles",
+        "operationId": "api_match_puzzles_api_puzzles_match_get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Unit Id",
+              "type": "string"
+            },
+            "name": "unit_id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles/image": {
+      "get": {
+        "summary": "Api Puzzle Image",
+        "operationId": "api_puzzle_image_api_puzzles_image_get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "File",
+              "type": "string"
+            },
+            "name": "file",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles/{puzzle_id}": {
+      "get": {
+        "summary": "Api Get Puzzle",
+        "operationId": "api_get_puzzle_api_puzzles__puzzle_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Puzzle Id",
+              "type": "string"
+            },
+            "name": "puzzle_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles/{puzzle_id}/clue": {
+      "post": {
+        "summary": "Api Puzzle Clue",
+        "operationId": "api_puzzle_clue_api_puzzles__puzzle_id__clue_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Puzzle Id",
+              "type": "string"
+            },
+            "name": "puzzle_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles/{puzzle_id}/submit": {
+      "post": {
+        "summary": "Api Puzzle Submit",
+        "operationId": "api_puzzle_submit_api_puzzles__puzzle_id__submit_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Puzzle Id",
+              "type": "string"
+            },
+            "name": "puzzle_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PuzzleSubmitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles/{puzzle_id}/reveal": {
+      "post": {
+        "summary": "Api Puzzle Reveal",
+        "operationId": "api_puzzle_reveal_api_puzzles__puzzle_id__reveal_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Puzzle Id",
+              "type": "string"
+            },
+            "name": "puzzle_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PuzzleRevealRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/puzzles/{puzzle_id}/chat": {
+      "post": {
+        "summary": "Api Puzzle Chat",
+        "operationId": "api_puzzle_chat_api_puzzles__puzzle_id__chat_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Puzzle Id",
+              "type": "string"
+            },
+            "name": "puzzle_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PuzzleChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cases": {
+      "get": {
+        "summary": "Api List Cases",
+        "operationId": "api_list_cases_api_cases_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Api Create Case",
+        "operationId": "api_create_case_api_cases_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cases/{case_id}": {
+      "get": {
+        "summary": "Api Get Case",
+        "operationId": "api_get_case_api_cases__case_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            },
+            "name": "case_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cases/{case_id}/step": {
+      "post": {
+        "summary": "Api Step Case",
+        "operationId": "api_step_case_api_cases__case_id__step_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            },
+            "name": "case_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseStepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/written-comm/catalog": {
+      "get": {
+        "summary": "Api Get Written Comm Catalog",
+        "operationId": "api_get_written_comm_catalog_api_written_comm_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/written-comm": {
+      "get": {
+        "summary": "Api List Written Comm",
+        "operationId": "api_list_written_comm_api_written_comm_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Api Create Written Comm",
+        "operationId": "api_create_written_comm_api_written_comm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WrittenCommCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/written-comm/{comm_id}": {
+      "get": {
+        "summary": "Api Get Written Comm",
+        "operationId": "api_get_written_comm_api_written_comm__comm_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Comm Id",
+              "type": "string"
+            },
+            "name": "comm_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/written-comm/{comm_id}/step": {
+      "post": {
+        "summary": "Api Step Written Comm",
+        "operationId": "api_step_written_comm_api_written_comm__comm_id__step_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Comm Id",
+              "type": "string"
+            },
+            "name": "comm_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WrittenCommStepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/written-comm/{comm_id}/tts": {
+      "post": {
+        "summary": "Api Tts Written Comm",
+        "operationId": "api_tts_written_comm_api_written_comm__comm_id__tts_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Comm Id",
+              "type": "string"
+            },
+            "name": "comm_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WrittenCommTTSRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/written-comm/{comm_id}/rewind": {
+      "post": {
+        "summary": "Api Rewind Written Comm",
+        "operationId": "api_rewind_written_comm_api_written_comm__comm_id__rewind_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Comm Id",
+              "type": "string"
+            },
+            "name": "comm_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WrittenCommRewindRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/written-comm/{comm_id}/reflect": {
+      "post": {
+        "summary": "Api Reflect Written Comm",
+        "operationId": "api_reflect_written_comm_api_written_comm__comm_id__reflect_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Comm Id",
+              "type": "string"
+            },
+            "name": "comm_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WrittenCommReflectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/master-conundrum/catalog": {
+      "get": {
+        "summary": "Api Master Conundrum Catalog",
+        "description": "Return the seed catalog of 18-Axis Goldmine Conundrums and the 35-Node Universal Codex Taxonomy.",
+        "operationId": "api_master_conundrum_catalog_api_master_conundrum_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/master-conundrum/start": {
+      "post": {
+        "summary": "Api Master Conundrum Start",
+        "description": "Launch a seeded or custom Goldmine Conundrum with 70/30 Starter Knowledge Pack, 35-Node Codex mapping, and Guiding-Hand Reading Pointers.",
+        "operationId": "api_master_conundrum_start_api_master_conundrum_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterConundrumStartRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/master-conundrum/{session_id}": {
+      "get": {
+        "summary": "Api Master Conundrum Get",
+        "description": "Fetch complete 3-Pane IDE state for an active or completed Master Conundrum & Viva Voce session.",
+        "operationId": "api_master_conundrum_get_api_master_conundrum__session_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/master-conundrum/{session_id}/turn": {
+      "post": {
+        "summary": "Api Master Conundrum Turn",
+        "description": "Unbounded (1..200+ turns) bidirectional inquiry turn handler with O(1) 5-turn compaction and Open-Box Delta-RAG.",
+        "operationId": "api_master_conundrum_turn_api_master_conundrum__session_id__turn_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterConundrumTurnRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/master-conundrum/{session_id}/stop-and-upload-thesis": {
+      "post": {
+        "summary": "Api Master Conundrum Stop And Upload Thesis",
+        "description": "Triggered when the user presses [STOP & UPLOAD THESIS] at any turn t in [1, infinity).",
+        "operationId": "api_master_conundrum_stop_and_upload_thesis_api_master_conundrum__session_id__stop_and_upload_thesis_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterConundrumStopUploadThesisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/master-conundrum/{session_id}/defend": {
+      "post": {
+        "summary": "Api Master Conundrum Defend",
+        "description": "Process each Viva Voce defense round (D01..D05) and execute the 100-Point Cold-Grader Diagnostic Rubric.",
+        "operationId": "api_master_conundrum_defend_api_master_conundrum__session_id__defend_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "name": "session_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterConundrumDefendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy/catalog": {
+      "get": {
+        "summary": "Api Strategy Catalog",
+        "description": "Return duration presets, 4 Orthogonal Axiom Deck catalogs, 5,760-world generator stats, scenarios, and saved campaigns.",
+        "operationId": "api_strategy_catalog_api_strategy_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy/campaigns": {
+      "post": {
+        "summary": "Api Strategy Create Campaign",
+        "description": "Create a new campaign in '1h_tactical', '6h_operational', '3d_campaign', or '7d_grand' mode.",
+        "operationId": "api_strategy_create_campaign_api_strategy_campaigns_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyCreateCampaignRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy/{campaign_id}": {
+      "get": {
+        "summary": "Api Strategy Get Campaign",
+        "description": "Return complete sanitized public state, model tray, turn ledger, snapshots, 7-axis gradient, and ghost options.",
+        "operationId": "api_strategy_get_campaign_api_strategy__campaign_id__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Campaign Id",
+              "type": "string"
+            },
+            "name": "campaign_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy/{campaign_id}/simulate-ghost": {
+      "post": {
+        "summary": "Api Strategy Simulate Ghost",
+        "description": "Return live T+1, T+2 ghost projections for any hovered card + wired model tray.",
+        "operationId": "api_strategy_simulate_ghost_api_strategy__campaign_id__simulate_ghost_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Campaign Id",
+              "type": "string"
+            },
+            "name": "campaign_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategySimulateGhostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy/{campaign_id}/lock-model": {
+      "post": {
+        "summary": "Api Strategy Lock Model",
+        "description": "Lock the Ex-Ante Model-Builder Tray, White Prediction Cube, and Obsidian Falsifier Cube.",
+        "operationId": "api_strategy_lock_model_api_strategy__campaign_id__lock_model_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Campaign Id",
+              "type": "string"
+            },
+            "name": "campaign_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyLockModelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy/{campaign_id}/commit-turn": {
+      "post": {
+        "summary": "Api Strategy Commit Turn",
+        "description": "Execute turn, resolve 4-horizon cascade, evaluate Emerald Dividend vs. Crimson Fracture Diff, update 7-axis gradient, log snapshot.",
+        "operationId": "api_strategy_commit_turn_api_strategy__campaign_id__commit_turn_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Campaign Id",
+              "type": "string"
+            },
+            "name": "campaign_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyCommitTurnRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/strategy/{campaign_id}/branch": {
+      "post": {
+        "summary": "Api Strategy Branch",
+        "description": "Fork a counterfactual branch from any historical snapshot without deleting the main timeline.",
+        "operationId": "api_strategy_branch_api_strategy__campaign_id__branch_post",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Campaign Id",
+              "type": "string"
+            },
+            "name": "campaign_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyBranchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/obsidian/sync": {
+      "post": {
+        "summary": "Api Obsidian Sync",
+        "operationId": "api_obsidian_sync_api_obsidian_sync_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/keys": {
+      "get": {
+        "summary": "Api Get Settings Keys",
+        "operationId": "api_get_settings_keys_api_settings_keys_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsKeysResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Api Update Settings Keys",
+        "operationId": "api_update_settings_keys_api_settings_keys_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsKeysUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsKeysUpdateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/databases": {
+      "get": {
+        "summary": "Api Get Settings Databases",
+        "operationId": "api_get_settings_databases_api_settings_databases_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsDatabasesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/validate": {
+      "post": {
+        "summary": "Api Test Settings Keys",
+        "operationId": "api_test_settings_keys_api_settings_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestKeysRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestKeysResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/test-keys": {
+      "post": {
+        "summary": "Api Test Settings Keys",
+        "operationId": "api_test_settings_keys_api_settings_test_keys_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestKeysRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestKeysResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/telemetry/overview": {
+      "get": {
+        "summary": "Api Telemetry Overview",
+        "description": "Return full real-time API, model, key-pool, database I/O, and active job telemetry.",
+        "operationId": "api_telemetry_overview_api_telemetry_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/telemetry/jobs": {
+      "get": {
+        "summary": "Api Telemetry Jobs",
+        "description": "Return active and recent background synthesis jobs with SQLite and LanceDB page usage.",
+        "operationId": "api_telemetry_jobs_api_telemetry_jobs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/telemetry/models-audit": {
+      "get": {
+        "summary": "Api Telemetry Models Audit",
+        "description": "Return the 8-model NVIDIA Nemotron routing matrix and appropriateness audit.",
+        "operationId": "api_telemetry_models_audit_api_telemetry_models_audit_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/telemetry/probe": {
+      "post": {
+        "summary": "Api Telemetry Probe",
+        "description": "Run an interactive diagnostic probe against a selected model, API key pool, or database.",
+        "operationId": "api_telemetry_probe_api_telemetry_probe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryProbeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{full_path}": {
+      "get": {
+        "summary": "Spa Fallback",
+        "operationId": "spa_fallback__full_path__get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "title": "Full Path",
+              "type": "string"
+            },
+            "name": "full_path",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiKeyStatusItem": {
+        "title": "ApiKeyStatusItem",
+        "required": [
+          "configured"
+        ],
+        "type": "object",
+        "properties": {
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          },
+          "masked_preview": {
+            "title": "Masked Preview",
+            "type": "string",
+            "default": ""
+          },
+          "key_count": {
+            "title": "Key Count",
+            "type": "integer",
+            "default": 0
+          }
+        }
+      },
+      "CaseCreateRequest": {
+        "title": "CaseCreateRequest",
+        "type": "object",
+        "properties": {
+          "arena": {
+            "title": "Arena",
+            "type": "string"
+          },
+          "tier": {
+            "title": "Tier",
+            "type": "integer",
+            "default": 1
+          }
+        }
+      },
+      "CaseStepRequest": {
+        "title": "CaseStepRequest",
+        "type": "object",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string",
+            "default": ""
+          },
+          "action": {
+            "title": "Action",
+            "type": "string",
+            "default": "message"
+          }
+        }
+      },
+      "HTTPValidationError": {
+        "title": "HTTPValidationError",
+        "type": "object",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          }
+        }
+      },
+      "LanceDBDatabaseStatus": {
+        "title": "LanceDBDatabaseStatus",
+        "required": [
+          "path",
+          "source",
+          "exists",
+          "readable",
+          "active_bound",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "enum": [
+              "explicit_env",
+              "local_databases_dir",
+              "private_dir_default"
+            ],
+            "type": "string"
+          },
+          "exists": {
+            "title": "Exists",
+            "type": "boolean"
+          },
+          "readable": {
+            "title": "Readable",
+            "type": "boolean"
+          },
+          "active_bound": {
+            "title": "Active Bound",
+            "type": "boolean"
+          },
+          "lancedb_installed": {
+            "title": "Lancedb Installed",
+            "type": "boolean",
+            "default": true
+          },
+          "books_table_name": {
+            "title": "Books Table Name",
+            "type": "string"
+          },
+          "books_rows": {
+            "title": "Books Rows",
+            "type": "integer",
+            "default": 0
+          },
+          "live_rows": {
+            "title": "Live Rows",
+            "type": "integer",
+            "default": 0
+          },
+          "tables": {
+            "title": "Tables",
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "total_rows": {
+            "title": "Total Rows",
+            "type": "integer",
+            "default": 0
+          },
+          "status": {
+            "title": "Status",
+            "enum": [
+              "connected",
+              "empty",
+              "missing",
+              "error"
+            ],
+            "type": "string"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "drop_in_hint": {
+            "title": "Drop In Hint",
+            "type": "string"
+          }
+        }
+      },
+      "MasterConundrumDefendRequest": {
+        "title": "MasterConundrumDefendRequest",
+        "required": [
+          "rebuttal_message"
+        ],
+        "type": "object",
+        "properties": {
+          "rebuttal_message": {
+            "title": "Rebuttal Message",
+            "maxLength": 25000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "round_code": {
+            "title": "Round Code",
+            "type": "string"
+          },
+          "finalize_now": {
+            "title": "Finalize Now",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "MasterConundrumStartRequest": {
+        "title": "MasterConundrumStartRequest",
+        "type": "object",
+        "properties": {
+          "conundrum_id": {
+            "title": "Conundrum Id",
+            "type": "string"
+          },
+          "custom_title": {
+            "title": "Custom Title",
+            "type": "string"
+          },
+          "custom_prompt": {
+            "title": "Custom Prompt",
+            "type": "string"
+          },
+          "custom_angle": {
+            "title": "Custom Angle",
+            "type": "string"
+          }
+        }
+      },
+      "MasterConundrumStopUploadThesisRequest": {
+        "title": "MasterConundrumStopUploadThesisRequest",
+        "required": [
+          "thesis_markdown"
+        ],
+        "type": "object",
+        "properties": {
+          "thesis_markdown": {
+            "title": "Thesis Markdown",
+            "maxLength": 120000,
+            "minLength": 20,
+            "type": "string"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string",
+            "default": "submitted_thesis.md"
+          },
+          "falsifier_statement": {
+            "title": "Falsifier Statement",
+            "type": "string",
+            "default": ""
+          },
+          "locked_pillars": {
+            "title": "Locked Pillars",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "thesis_bricks": {
+            "title": "Thesis Bricks",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "MasterConundrumTurnRequest": {
+        "title": "MasterConundrumTurnRequest",
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "maxLength": 15000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "client_turn_id": {
+            "title": "Client Turn Id",
+            "type": "string"
+          },
+          "locked_pillars": {
+            "title": "Locked Pillars",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "thesis_bricks": {
+            "title": "Thesis Bricks",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "pruned_branch_note": {
+            "title": "Pruned Branch Note",
+            "type": "string"
+          }
+        }
+      },
+      "MathGenerateMoreRequest": {
+        "title": "MathGenerateMoreRequest",
+        "type": "object",
+        "properties": {
+          "count": {
+            "title": "Count",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "default": 4
+          },
+          "section_focus": {
+            "title": "Section Focus",
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "MathHintRequest": {
+        "title": "MathHintRequest",
+        "required": [
+          "exercise_id"
+        ],
+        "type": "object",
+        "properties": {
+          "exercise_id": {
+            "title": "Exercise Id",
+            "type": "string"
+          },
+          "hint_level": {
+            "title": "Hint Level",
+            "type": "integer"
+          }
+        }
+      },
+      "MathSubmitRequest": {
+        "title": "MathSubmitRequest",
+        "required": [
+          "exercise_id"
+        ],
+        "type": "object",
+        "properties": {
+          "exercise_id": {
+            "title": "Exercise Id",
+            "type": "string"
+          },
+          "answer_expr": {
+            "title": "Answer Expr",
+            "type": "string",
+            "default": ""
+          },
+          "steps_text": {
+            "title": "Steps Text",
+            "type": "string",
+            "default": ""
+          },
+          "handwritten_image_b64": {
+            "title": "Handwritten Image B64",
+            "type": "string"
+          }
+        }
+      },
+      "MultiPageTranscribeRequest": {
+        "title": "MultiPageTranscribeRequest",
+        "required": [
+          "images_b64"
+        ],
+        "type": "object",
+        "properties": {
+          "images_b64": {
+            "title": "Images B64",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PathSettingItem": {
+        "title": "PathSettingItem",
+        "required": [
+          "effective_path",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "configured_value": {
+            "title": "Configured Value",
+            "type": "string",
+            "default": ""
+          },
+          "effective_path": {
+            "title": "Effective Path",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "enum": [
+              "explicit_env",
+              "local_databases_dir",
+              "private_dir_default",
+              "default_vault_dir"
+            ],
+            "type": "string"
+          }
+        }
+      },
+      "ProviderConnectivityResult": {
+        "title": "ProviderConnectivityResult",
+        "required": [
+          "provider",
+          "configured",
+          "ok",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "provider": {
+            "title": "Provider",
+            "enum": [
+              "nvidia",
+              "tavily",
+              "chatterbox",
+              "openrouter",
+              "gemini"
+            ],
+            "type": "string"
+          },
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "status_code": {
+            "title": "Status Code",
+            "type": "integer"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "integer"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        }
+      },
+      "PuzzleChatRequest": {
+        "title": "PuzzleChatRequest",
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "history": {
+            "title": "History",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "default": []
+          }
+        }
+      },
+      "PuzzleRevealRequest": {
+        "title": "PuzzleRevealRequest",
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "title": "Confirm",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "PuzzleSubmitRequest": {
+        "title": "PuzzleSubmitRequest",
+        "type": "object",
+        "properties": {
+          "answer_expr": {
+            "title": "Answer Expr",
+            "type": "string",
+            "default": ""
+          },
+          "reasoning_text": {
+            "title": "Reasoning Text",
+            "type": "string",
+            "default": ""
+          },
+          "handwritten_image_b64": {
+            "title": "Handwritten Image B64",
+            "type": "string"
+          }
+        }
+      },
+      "RunRequest": {
+        "title": "RunRequest",
+        "required": [
+          "run_type",
+          "idempotency_key"
+        ],
+        "type": "object",
+        "properties": {
+          "run_type": {
+            "title": "Run Type",
+            "enum": [
+              "turn0_start",
+              "phase_gate",
+              "final_grade"
+            ],
+            "type": "string"
+          },
+          "idempotency_key": {
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "enum": [
+              "curriculum",
+              "nalanda",
+              "live_research"
+            ],
+            "type": "string",
+            "default": "curriculum"
+          },
+          "unit_id": {
+            "title": "Unit Id",
+            "type": "string"
+          },
+          "conundrum_prompt": {
+            "title": "Conundrum Prompt",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "final_thesis": {
+            "title": "Final Thesis",
+            "type": "string"
+          },
+          "falsifier": {
+            "title": "Falsifier",
+            "type": "string"
+          },
+          "allow_unresolved_gap": {
+            "title": "Allow Unresolved Gap",
+            "type": "boolean",
+            "default": false
+          },
+          "force_regenerate": {
+            "title": "Force Regenerate",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "SQLiteDatabaseStatus": {
+        "title": "SQLiteDatabaseStatus",
+        "required": [
+          "path",
+          "source",
+          "exists",
+          "readable",
+          "active_bound",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "enum": [
+              "explicit_env",
+              "local_databases_dir",
+              "private_dir_default"
+            ],
+            "type": "string"
+          },
+          "exists": {
+            "title": "Exists",
+            "type": "boolean"
+          },
+          "readable": {
+            "title": "Readable",
+            "type": "boolean"
+          },
+          "active_bound": {
+            "title": "Active Bound",
+            "type": "boolean"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "wal_mode": {
+            "title": "Wal Mode",
+            "type": "boolean"
+          },
+          "tables": {
+            "title": "Tables",
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "total_rows": {
+            "title": "Total Rows",
+            "type": "integer",
+            "default": 0
+          },
+          "status": {
+            "title": "Status",
+            "enum": [
+              "connected",
+              "empty",
+              "missing",
+              "error"
+            ],
+            "type": "string"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "drop_in_hint": {
+            "title": "Drop In Hint",
+            "type": "string"
+          }
+        }
+      },
+      "SettingsDatabasesResponse": {
+        "title": "SettingsDatabasesResponse",
+        "required": [
+          "sqlite",
+          "lancedb",
+          "checked_at"
+        ],
+        "type": "object",
+        "properties": {
+          "sqlite": {
+            "$ref": "#/components/schemas/SQLiteDatabaseStatus"
+          },
+          "lancedb": {
+            "$ref": "#/components/schemas/LanceDBDatabaseStatus"
+          },
+          "checked_at": {
+            "title": "Checked At",
+            "type": "string"
+          }
+        }
+      },
+      "SettingsKeysResponse": {
+        "title": "SettingsKeysResponse",
+        "required": [
+          "NVIDIA_API_KEY",
+          "TAVILY_API_KEY",
+          "TAVILY_API_KEYS",
+          "OPENROUTER_API_KEY",
+          "GEMINI_API_KEY",
+          "LANCEDB_PATH",
+          "SQLITE_PATH",
+          "OBSIDIAN_VAULT_PATH",
+          "nim_max_rpm",
+          "env_file_exists",
+          "env_file_display"
+        ],
+        "type": "object",
+        "properties": {
+          "NVIDIA_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "NVIDIA_API_KEY_2": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "NVIDIA_API_KEY_3": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "NVIDIA_API_KEY_4": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEY_2": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEY_3": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEYS": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "CHATTERBOX_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "OPENROUTER_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "GEMINI_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "LANCEDB_PATH": {
+            "$ref": "#/components/schemas/PathSettingItem"
+          },
+          "SQLITE_PATH": {
+            "$ref": "#/components/schemas/PathSettingItem"
+          },
+          "OBSIDIAN_VAULT_PATH": {
+            "$ref": "#/components/schemas/PathSettingItem"
+          },
+          "nim_max_rpm": {
+            "title": "Nim Max Rpm",
+            "maximum": 160.0,
+            "minimum": 1.0,
+            "type": "integer"
+          },
+          "env_file_exists": {
+            "title": "Env File Exists",
+            "type": "boolean"
+          },
+          "env_file_display": {
+            "title": "Env File Display",
+            "type": "string"
+          }
+        }
+      },
+      "SettingsKeysUpdateRequest": {
+        "title": "SettingsKeysUpdateRequest",
+        "type": "object",
+        "properties": {
+          "NVIDIA_API_KEY": {
+            "title": "Nvidia Api Key",
+            "type": "string"
+          },
+          "NVIDIA_API_KEY_2": {
+            "title": "Nvidia Api Key 2",
+            "type": "string"
+          },
+          "NVIDIA_API_KEY_3": {
+            "title": "Nvidia Api Key 3",
+            "type": "string"
+          },
+          "NVIDIA_API_KEY_4": {
+            "title": "Nvidia Api Key 4",
+            "type": "string"
+          },
+          "TAVILY_API_KEY": {
+            "title": "Tavily Api Key",
+            "type": "string"
+          },
+          "TAVILY_API_KEY_2": {
+            "title": "Tavily Api Key 2",
+            "type": "string"
+          },
+          "TAVILY_API_KEY_3": {
+            "title": "Tavily Api Key 3",
+            "type": "string"
+          },
+          "TAVILY_API_KEYS": {
+            "title": "Tavily Api Keys",
+            "type": "string"
+          },
+          "CHATTERBOX_API_KEY": {
+            "title": "Chatterbox Api Key",
+            "type": "string"
+          },
+          "OPENROUTER_API_KEY": {
+            "title": "Openrouter Api Key",
+            "type": "string"
+          },
+          "GEMINI_API_KEY": {
+            "title": "Gemini Api Key",
+            "type": "string"
+          },
+          "LANCEDB_PATH": {
+            "title": "Lancedb Path",
+            "type": "string"
+          },
+          "SQLITE_PATH": {
+            "title": "Sqlite Path",
+            "type": "string"
+          },
+          "OBSIDIAN_VAULT_PATH": {
+            "title": "Obsidian Vault Path",
+            "type": "string"
+          },
+          "NIM_MAX_RPM": {
+            "title": "Nim Max Rpm",
+            "maximum": 160.0,
+            "minimum": 1.0,
+            "type": "integer"
+          },
+          "clear_keys": {
+            "title": "Clear Keys",
+            "type": "array",
+            "items": {
+              "enum": [
+                "NVIDIA_API_KEY",
+                "NVIDIA_API_KEY_2",
+                "NVIDIA_API_KEY_3",
+                "NVIDIA_API_KEY_4",
+                "TAVILY_API_KEY",
+                "TAVILY_API_KEY_2",
+                "TAVILY_API_KEY_3",
+                "TAVILY_API_KEYS",
+                "CHATTERBOX_API_KEY",
+                "OPENROUTER_API_KEY",
+                "GEMINI_API_KEY",
+                "LANCEDB_PATH",
+                "SQLITE_PATH",
+                "OBSIDIAN_VAULT_PATH"
+              ],
+              "type": "string"
+            }
+          },
+          "model_config": {
+            "title": "Model Config",
+            "type": "object",
+            "default": {
+              "extra": "forbid"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SettingsKeysUpdateResponse": {
+        "title": "SettingsKeysUpdateResponse",
+        "required": [
+          "NVIDIA_API_KEY",
+          "TAVILY_API_KEY",
+          "TAVILY_API_KEYS",
+          "OPENROUTER_API_KEY",
+          "GEMINI_API_KEY",
+          "LANCEDB_PATH",
+          "SQLITE_PATH",
+          "OBSIDIAN_VAULT_PATH",
+          "nim_max_rpm",
+          "env_file_exists",
+          "env_file_display",
+          "updated_fields"
+        ],
+        "type": "object",
+        "properties": {
+          "NVIDIA_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "NVIDIA_API_KEY_2": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "NVIDIA_API_KEY_3": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "NVIDIA_API_KEY_4": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEY_2": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEY_3": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "TAVILY_API_KEYS": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "CHATTERBOX_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "OPENROUTER_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "GEMINI_API_KEY": {
+            "$ref": "#/components/schemas/ApiKeyStatusItem"
+          },
+          "LANCEDB_PATH": {
+            "$ref": "#/components/schemas/PathSettingItem"
+          },
+          "SQLITE_PATH": {
+            "$ref": "#/components/schemas/PathSettingItem"
+          },
+          "OBSIDIAN_VAULT_PATH": {
+            "$ref": "#/components/schemas/PathSettingItem"
+          },
+          "nim_max_rpm": {
+            "title": "Nim Max Rpm",
+            "maximum": 160.0,
+            "minimum": 1.0,
+            "type": "integer"
+          },
+          "env_file_exists": {
+            "title": "Env File Exists",
+            "type": "boolean"
+          },
+          "env_file_display": {
+            "title": "Env File Display",
+            "type": "string"
+          },
+          "updated_fields": {
+            "title": "Updated Fields",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reloaded": {
+            "title": "Reloaded",
+            "type": "boolean",
+            "default": true
+          },
+          "restart_required": {
+            "title": "Restart Required",
+            "type": "boolean",
+            "default": false
+          },
+          "restart_reasons": {
+            "title": "Restart Reasons",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "StrategyBranchRequest": {
+        "title": "StrategyBranchRequest",
+        "type": "object",
+        "properties": {
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "to_turn": {
+            "title": "To Turn",
+            "type": "integer"
+          },
+          "new_branch_name": {
+            "title": "New Branch Name",
+            "type": "string"
+          },
+          "branch_label": {
+            "title": "Branch Label",
+            "type": "string"
+          }
+        }
+      },
+      "StrategyCommitTurnRequest": {
+        "title": "StrategyCommitTurnRequest",
+        "type": "object",
+        "properties": {
+          "card_id": {
+            "title": "Card Id",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string",
+            "default": "MODE_A_TACTICAL_VECTOR"
+          },
+          "target_node_id": {
+            "title": "Target Node Id",
+            "type": "string"
+          },
+          "target_edge_id": {
+            "title": "Target Edge Id",
+            "type": "string"
+          },
+          "target_faction_id": {
+            "title": "Target Faction Id",
+            "type": "string"
+          },
+          "tableau_slot_index": {
+            "title": "Tableau Slot Index",
+            "type": "integer"
+          },
+          "tableau_slot": {
+            "title": "Tableau Slot",
+            "type": "integer"
+          },
+          "wired_model": {
+            "title": "Wired Model",
+            "type": "object"
+          },
+          "ex_ante_model": {
+            "title": "Ex Ante Model",
+            "type": "object"
+          }
+        }
+      },
+      "StrategyCreateCampaignRequest": {
+        "title": "StrategyCreateCampaignRequest",
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "duration_preset": {
+            "title": "Duration Preset",
+            "type": "string"
+          },
+          "horizon_preset": {
+            "title": "Horizon Preset",
+            "type": "string"
+          },
+          "session_index": {
+            "title": "Session Index",
+            "type": "integer"
+          },
+          "session_number": {
+            "title": "Session Number",
+            "type": "integer"
+          },
+          "rng_seed": {
+            "title": "Rng Seed",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "string"
+          },
+          "prior_dominant_strategy": {
+            "title": "Prior Dominant Strategy",
+            "type": "string"
+          },
+          "anti_heuristic_counter_seed": {
+            "title": "Anti Heuristic Counter Seed",
+            "type": "boolean"
+          },
+          "anti_heuristic_counter_seeded": {
+            "title": "Anti Heuristic Counter Seeded",
+            "type": "boolean"
+          }
+        }
+      },
+      "StrategyLockModelRequest": {
+        "title": "StrategyLockModelRequest",
+        "type": "object",
+        "properties": {
+          "slot_1_spatial_law_id": {
+            "title": "Slot 1 Spatial Law Id",
+            "type": "string"
+          },
+          "slot1_spatial_law_id": {
+            "title": "Slot1 Spatial Law Id",
+            "type": "string"
+          },
+          "slot1_d1_axiom_id": {
+            "title": "Slot1 D1 Axiom Id",
+            "type": "string"
+          },
+          "slot_2_thermo_law_id": {
+            "title": "Slot 2 Thermo Law Id",
+            "type": "string"
+          },
+          "slot2_thermo_law_id": {
+            "title": "Slot2 Thermo Law Id",
+            "type": "string"
+          },
+          "slot2_d2_axiom_id": {
+            "title": "Slot2 D2 Axiom Id",
+            "type": "string"
+          },
+          "slot_3_faction_prediction": {
+            "title": "Slot 3 Faction Prediction",
+            "type": "object"
+          },
+          "slot3_faction_prediction": {
+            "title": "Slot3 Faction Prediction",
+            "type": "object"
+          },
+          "slot3_faction_id": {
+            "title": "Slot3 Faction Id",
+            "type": "string"
+          },
+          "slot3_predicted_level_k": {
+            "title": "Slot3 Predicted Level K",
+            "type": "integer"
+          },
+          "slot3_predicted_target_node": {
+            "title": "Slot3 Predicted Target Node",
+            "type": "string"
+          },
+          "white_prediction_cube": {
+            "title": "White Prediction Cube",
+            "type": "object"
+          },
+          "white_prediction_lock": {
+            "title": "White Prediction Lock",
+            "type": "object"
+          },
+          "obsidian_falsifier_cube": {
+            "title": "Obsidian Falsifier Cube",
+            "type": "object"
+          },
+          "obsidian_falsifier_lock": {
+            "title": "Obsidian Falsifier Lock",
+            "type": "object"
+          },
+          "wired_model": {
+            "title": "Wired Model",
+            "type": "object"
+          },
+          "card_id": {
+            "title": "Card Id",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "target_node_id": {
+            "title": "Target Node Id",
+            "type": "string"
+          },
+          "target_edge_id": {
+            "title": "Target Edge Id",
+            "type": "string"
+          }
+        }
+      },
+      "StrategySimulateGhostRequest": {
+        "title": "StrategySimulateGhostRequest",
+        "type": "object",
+        "properties": {
+          "wired_model": {
+            "title": "Wired Model",
+            "type": "object"
+          },
+          "candidate_card_id": {
+            "title": "Candidate Card Id",
+            "type": "string"
+          },
+          "card_id": {
+            "title": "Card Id",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string",
+            "default": "MODE_A_TACTICAL_VECTOR"
+          },
+          "target_node_id": {
+            "title": "Target Node Id",
+            "type": "string"
+          },
+          "target_edge_id": {
+            "title": "Target Edge Id",
+            "type": "string"
+          },
+          "target_faction_id": {
+            "title": "Target Faction Id",
+            "type": "string"
+          },
+          "tableau_slot": {
+            "title": "Tableau Slot",
+            "type": "integer"
+          },
+          "slot1_d1_axiom_id": {
+            "title": "Slot1 D1 Axiom Id",
+            "type": "string"
+          },
+          "slot2_d2_axiom_id": {
+            "title": "Slot2 D2 Axiom Id",
+            "type": "string"
+          },
+          "slot3_faction_id": {
+            "title": "Slot3 Faction Id",
+            "type": "string"
+          },
+          "slot3_predicted_level_k": {
+            "title": "Slot3 Predicted Level K",
+            "type": "integer"
+          },
+          "slot3_predicted_target_node": {
+            "title": "Slot3 Predicted Target Node",
+            "type": "string"
+          }
+        }
+      },
+      "TelemetryProbeRequest": {
+        "title": "TelemetryProbeRequest",
+        "type": "object",
+        "properties": {
+          "target": {
+            "title": "Target",
+            "enum": [
+              "nvidia",
+              "tavily",
+              "chatterbox",
+              "databases",
+              "nvidia_bolt",
+              "nvidia_lightning",
+              "nvidia_ultra",
+              "nvidia_super_vl",
+              "nvidia_embed",
+              "nvidia_rerank",
+              "tavily_search",
+              "chatterbox_tts",
+              "sqlite_io",
+              "lancedb_io"
+            ],
+            "type": "string",
+            "default": "nvidia_bolt"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "key_slot": {
+            "title": "Key Slot",
+            "type": "string"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "maxLength": 1000,
+            "type": "string",
+            "default": "Verify telemetry pipeline: state Euclid's division lemma in one sentence."
+          }
+        }
+      },
+      "TestKeysRequest": {
+        "title": "TestKeysRequest",
+        "type": "object",
+        "properties": {
+          "providers": {
+            "title": "Providers",
+            "type": "array",
+            "items": {
+              "enum": [
+                "nvidia",
+                "tavily",
+                "chatterbox",
+                "openrouter",
+                "gemini"
+              ],
+              "type": "string"
+            }
+          },
+          "test_all_tavily_keys": {
+            "title": "Test All Tavily Keys",
+            "type": "boolean",
+            "default": true
+          },
+          "model_config": {
+            "title": "Model Config",
+            "type": "object",
+            "default": {
+              "extra": "forbid"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "TestKeysResponse": {
+        "title": "TestKeysResponse",
+        "required": [
+          "tested_at",
+          "results"
+        ],
+        "type": "object",
+        "properties": {
+          "tested_at": {
+            "title": "Tested At",
+            "type": "string"
+          },
+          "results": {
+            "title": "Results",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProviderConnectivityResult"
+            }
+          }
+        }
+      },
+      "TranscribeNotesRequest": {
+        "title": "TranscribeNotesRequest",
+        "required": [
+          "handwritten_image_b64"
+        ],
+        "type": "object",
+        "properties": {
+          "handwritten_image_b64": {
+            "title": "Handwritten Image B64",
+            "type": "string"
+          }
+        }
+      },
+      "TurnRequest": {
+        "title": "TurnRequest",
+        "required": [
+          "client_turn_id",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "client_turn_id": {
+            "title": "Client Turn Id",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_packet": {
+            "title": "Request Packet",
+            "type": "boolean",
+            "default": false
+          },
+          "confirm_forfeit": {
+            "title": "Confirm Forfeit",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ValidationError": {
+        "title": "ValidationError",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "loc": {
+            "title": "Location",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        }
+      },
+      "WrittenCommCreateRequest": {
+        "title": "WrittenCommCreateRequest",
+        "type": "object",
+        "properties": {
+          "game": {
+            "title": "Game",
+            "type": "string"
+          },
+          "tier": {
+            "title": "Tier",
+            "type": "string"
+          },
+          "medium": {
+            "title": "Medium",
+            "type": "string"
+          },
+          "topology": {
+            "title": "Topology",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "string"
+          },
+          "scenario_key": {
+            "title": "Scenario Key",
+            "type": "string"
+          }
+        }
+      },
+      "WrittenCommReflectRequest": {
+        "title": "WrittenCommReflectRequest",
+        "type": "object",
+        "properties": {
+          "counterpart_read": {
+            "title": "Counterpart Read",
+            "type": "string",
+            "default": ""
+          },
+          "resolution_read": {
+            "title": "Resolution Read",
+            "type": "string",
+            "default": ""
+          },
+          "own_intent": {
+            "title": "Own Intent",
+            "type": "string",
+            "default": ""
+          },
+          "skip": {
+            "title": "Skip",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "WrittenCommRewindRequest": {
+        "title": "WrittenCommRewindRequest",
+        "required": [
+          "to_turn"
+        ],
+        "type": "object",
+        "properties": {
+          "to_turn": {
+            "title": "To Turn",
+            "type": "integer"
+          }
+        }
+      },
+      "WrittenCommStepRequest": {
+        "title": "WrittenCommStepRequest",
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "delivery_mode": {
+            "title": "Delivery Mode",
+            "type": "string",
+            "default": "written"
+          },
+          "audio_duration_sec": {
+            "title": "Audio Duration Sec",
+            "type": "number"
+          }
+        }
+      },
+      "WrittenCommTTSRequest": {
+        "title": "WrittenCommTTSRequest",
+        "type": "object",
+        "properties": {
+          "turn": {
+            "title": "Turn",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
